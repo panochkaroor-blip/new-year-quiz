@@ -13,4 +13,16 @@ const oldHome=home;home=function(){oldHome();let p=document.querySelector('#game
 document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName)||!document.getElementById('timer'))return;if(e.key==='ArrowRight')nav(1);if(e.key==='ArrowLeft')nav(-1);if(e.key===' '){e.preventDefault();clock?stop():start()}});
 const full=document.createElement('button');full.textContent='Полный экран';full.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()};document.querySelector('main > .panel:last-child').append(full);
 const playlist=document.createElement('button');playlist.textContent='Плейлист ведущего';playlist.onclick=()=>{stop();document.getElementById('game').innerHTML='<div class="panel"><h2>Плейлист ведущего</h2>'+R[2].qs.map((q,j)=>'<p>'+(j+1)+'. '+esc(q.a)+'</p>').join('')+'<button onclick="home()">К раундам</button></div>'};document.querySelector('main > .panel:last-child').append(playlist);
+
+const harder=[
+['В какой стране новогодний персонаж Йоулупукки?','Финляндия.'],
+['Какой салат в России назван фамилией повара французского происхождения?','Оливье — Люсьен Оливье.'],
+['Какой остров первым встречает Новый год среди населённых территорий с UTC+14?','Киритимати, Кирибати.'],
+['Какой календарь ввёл Пётр I с началом года 1 января?','Юлианский календарь с летосчислением от Рождества Христова.'],
+['Что в новогодней традиции Испании нужно успеть съесть за 12 ударов часов?','12 виноградин.']];
+R[0].qs=harder.map(([q,a])=>({q,a}));
+R[11].qs=[{q:'В каком году в СССР впервые вышла «Ирония судьбы» по телевидению?',a:'1976'},{q:'Как называется остров, на котором расположен Великий Устюг: остров или материк?',a:'Материк — город расположен на берегах рек.'},{q:'Какой химический элемент придаёт красный цвет многим фейерверкам?',a:'Стронций.'},{q:'В какой стране возникла традиция рождественской песни Silent Night?',a:'Австрия.'},{q:'Как называется дополнительный месяц в древнеримском календаре, который вставляли для согласования с солнечным годом?',a:'Мерцедоний.'}];
+const prevAward=award;award=function(k,ok,b){prevAward(k,ok,b);if(st.done[r+'-'+i]?.every(Boolean)){let p=document.createElement('p');p.className='small';p.textContent='Обе команды оценены. Можно переходить дальше.';document.querySelector('#answer').append(p)}};
+const prevRender=render;render=function(){prevRender();const key=r+'-'+i;let p=document.createElement('div');p.className='small';p.textContent='Пройдено: '+Object.values(st.done).filter(d=>Array.isArray(d)&&d.every(Boolean)).length+' из '+R.reduce((n,x)=>n+x.qs.length,0);document.querySelector('#game .panel').prepend(p);if(r===10){let b=document.createElement('button');b.textContent='Случайный вопрос';b.onclick=()=>{let available=R[r].qs.map((_,j)=>j).filter(j=>!st.done[r+'-'+j]?.every(Boolean));if(available.length){i=available[Math.floor(Math.random()*available.length)];render()}};document.querySelector('#game .panel').append(b)}};
+const prevNav=nav;nav=function(d){if(d===1&&shown&&!st.done[r+'-'+i]?.every(Boolean)&&!confirm('Не обе команды оценены. Пропустить?'))return;prevNav(d)};
 teams();home();</script></html>
